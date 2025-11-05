@@ -48,7 +48,7 @@ async function writeTasks(tasks) {
 
 // API Routes
 
-// GET /tasks - Get all tasks
+// Get all tasks
 app.get('/tasks', async (req, res) => {
   try {
     const tasks = await readTasks();
@@ -58,19 +58,17 @@ app.get('/tasks', async (req, res) => {
   }
 });
 
-// POST /tasks - Add new task
+//  Add new task
 app.post('/tasks', async (req, res) => {
   try {
     const { title } = req.body;
     
-    // Validation
     if (!title || title.trim() === '') {
       return res.status(400).json({ error: 'Title is required' });
     }
 
     const tasks = await readTasks();
     
-    // Check for duplicate titles
     if (tasks.some(task => task.title.toLowerCase() === title.trim().toLowerCase())) {
       return res.status(400).json({ error: 'Task with this title already exists' });
     }
@@ -91,7 +89,7 @@ app.post('/tasks', async (req, res) => {
   }
 });
 
-// PATCH /tasks/:id - Mark task as complete
+//  Mark task as complete
 app.patch('/tasks/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -111,12 +109,10 @@ app.patch('/tasks/:id', async (req, res) => {
   }
 });
 
-// Serve frontend
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Start server
 async function startServer() {
   await ensureDataFile();
   app.listen(PORT, () => {
